@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Abid &amp; Sumbal - Holud Ceremony</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Holud ceremony honoring Abid &amp; Sumbal, March 21, 2027, 1 PM - 7 PM, Shirazi Cafe, Fresh Meadows.">
+<meta name="theme-color" content="#dfe3ae">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Abid &amp; Sumbal - Holud Ceremony">
+<meta property="og:description" content="March 21, 2027, 1 PM - 7 PM. Shirazi Cafe, Fresh Meadows. Tap to open and RSVP.">
+<meta property="og:url" content="https://plum-co.github.io/abid-sumbal-holud/">
+<meta property="og:image" content="https://plum-co.github.io/abid-sumbal-holud/img/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="img/page1.webp" fetchpriority="high">
+<style>
+@font-face{font-family:Gilda;src:url(fonts/gilda.woff2);font-display:swap}
+@font-face{font-family:Pinyon;src:url(fonts/pinyon.woff2);font-display:swap}
+/* --u is one pixel of the 1429 x 2000 artwork. Both pages share it, so they are always the same size. */
+:root{color-scheme:light;--ink:#434b2b;--rose:#a5447a;--pink:#da7eaa;--line:#c4a565;--green:#5c7336;
+--h:100vh;--u:max(min(100vw / 1130,var(--h) / 2000),min(100vw / 1175,.34px));--page:max(var(--h),2000 * var(--u));--gap:calc(110 * var(--u))}
+@supports(height:1svh){:root{--h:100svh}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:#d5dc9e;color:var(--ink);font-family:Gilda,Georgia,serif;overflow-x:clip}
+h2,p{margin:0;font-weight:400}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+main{overflow:clip}
+.page{position:relative;height:var(--page);scroll-snap-align:start}
+.page+.page{margin-top:var(--gap)}
+.art{position:absolute;left:50%;top:50%;width:calc(1429 * var(--u));height:calc(2000 * var(--u));margin:calc(-1000 * var(--u)) 0 0 calc(-714.5 * var(--u))}
+.art>img{position:absolute;inset:0;width:100%;height:100%}
+.paper{position:absolute;left:0;top:calc(-600 * var(--u));width:calc(1429 * var(--u));height:calc(3200 * var(--u))}
+.paper img{display:block;width:100%;height:100%}
+@media(min-aspect-ratio:3/5){.paper{left:calc(-1704 * var(--u));width:calc(4837 * var(--u))}}
+/* page 2's paper fades in over page 1's, between the two pictures */
+.two .paper{--e:calc(600 * var(--u));--s:calc((var(--page) - 2000 * var(--u)) / 2 + var(--gap));-webkit-mask:linear-gradient(#0000 calc(var(--e) - var(--s)),#000 calc(var(--e) - 6 * var(--u)));mask:linear-gradient(#0000 calc(var(--e) - var(--s)),#000 calc(var(--e) - 6 * var(--u)))}
+.down{position:absolute;left:calc(1146 * var(--u));top:calc(1880 * var(--u));width:calc(130 * var(--u));height:calc(112 * var(--u));display:grid;place-content:center;justify-items:center;color:#4a5529;text-decoration:none;font-size:calc(36 * var(--u));line-height:1}
+.down::after{content:"";width:calc(20 * var(--u));height:calc(20 * var(--u));margin-top:calc(8 * var(--u));border:solid;border-width:0 1.4px 1.4px 0;transform:rotate(45deg)}
+/* RSVP. data-v="1": inquiries under the title, address above the map. data-v="2": centered, location grouped with the map */
+.two{font-family:Gilda,Georgia,serif;font-variant-numeric:lining-nums}
+.rsvp{position:absolute;left:calc(584 * var(--u));top:calc(310 * var(--u));width:calc(262 * var(--u));height:calc(85 * var(--u))}
+.rsvp img{display:block;width:100%;height:100%}
+.form{position:absolute;left:calc(290 * var(--u));top:calc(500 * var(--u));width:calc(850 * var(--u));height:calc(580 * var(--u));font-size:calc(42 * var(--u));line-height:1.2}
+form label{display:block;margin-bottom:calc(24 * var(--u))}
+b{display:block;font-weight:400;color:var(--rose);font-size:calc(47 * var(--u));line-height:1.15}
+small{display:block;margin-top:calc(2 * var(--u));font-size:calc(37 * var(--u));line-height:1.2;color:#4d5a47;white-space:nowrap}
+input[type=text],textarea{display:block;width:100%;height:calc(94 * var(--u));margin:calc(10 * var(--u)) 0 0;padding:0 calc(26 * var(--u));border:1px solid #c3cdac;border-radius:6px;background:#e8ecd9;color:var(--ink);font:max(16px,calc(46 * var(--u)))/1.35 Gilda,Georgia,serif}
+textarea{height:calc(148 * var(--u));padding:calc(12 * var(--u)) calc(26 * var(--u));resize:none}
+input[type=text]:focus,textarea:focus{outline:1px solid #7d9160;outline-offset:0;border-color:#7d9160}
+button{font-family:inherit;cursor:pointer}
+#send{position:relative;display:block;width:calc(330 * var(--u));height:calc(86 * var(--u));margin:calc(30 * var(--u)) auto 0;border:0;border-radius:6px;background:#647848;color:#fff;font-size:calc(42 * var(--u))}
+#send::after{content:"";position:absolute;inset:calc(-14 * var(--u)) calc(-40 * var(--u))}
+#send:hover{background:#51643a}#send:disabled{opacity:.6}
+#msg{margin-top:calc(7 * var(--u));text-align:center;font-size:calc(36 * var(--u));line-height:1.1;color:#a02c50;white-space:nowrap}
+.ask{position:absolute;left:calc(214 * var(--u));top:calc(414 * var(--u));width:calc(1000 * var(--u));text-align:center;font-size:calc(38 * var(--u));line-height:1.25;white-space:nowrap}
+.ask button,.ask a{position:relative;display:inline;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-decoration-color:#8b9c82;text-decoration-thickness:1px;text-underline-offset:4px}
+.ask button::after,.ask a::after{content:"";position:absolute;inset:calc(-26 * var(--u)) calc(-10 * var(--u))}
+#thanks{height:100%;display:grid;place-content:center;justify-items:center;gap:calc(24 * var(--u));text-align:center;font-size:calc(48 * var(--u))}#thanks:focus{outline:none}
+#thanks h2{font:calc(140 * var(--u))/1 Pinyon,cursive;color:#b5832f}
+#again{min-height:calc(110 * var(--u));border:0;background:none;color:var(--ink);font-size:calc(44 * var(--u));text-decoration:underline;text-decoration-color:#8b9c82;text-underline-offset:4px}
+.addr{position:absolute;left:calc(214 * var(--u));top:calc(1120 * var(--u));width:calc(1000 * var(--u));text-align:center;font-size:calc(38 * var(--u));line-height:1.15;white-space:nowrap}
+.gmap{position:absolute;left:50%;top:calc(1172 * var(--u));transform:translateX(-50%);display:flex;align-items:center;gap:calc(11 * var(--u));height:calc(68 * var(--u));padding:0 calc(20 * var(--u));border:1px solid #b3bf99;border-radius:6px;background:#e8ecd9;color:var(--ink);font-size:calc(33 * var(--u));text-decoration:none;white-space:nowrap}
+.gmap::after{content:"";position:absolute;inset:calc(-14 * var(--u)) calc(-50 * var(--u))}
+.gmap:hover{background:#647848;color:#fff}
+.gmap svg{width:calc(22 * var(--u));height:calc(28 * var(--u));fill:none;stroke:currentColor;stroke-width:1.3}
+.rule{display:none}
+[data-v="2"] .rsvp{top:calc(316 * var(--u))}
+[data-v="2"] .form{top:calc(432 * var(--u));left:calc(330 * var(--u));width:calc(770 * var(--u));text-align:center}
+[data-v="2"] input[type=text],[data-v="2"] textarea{text-align:center}
+[data-v="2"] textarea{height:calc(142 * var(--u))}
+[data-v="2"] .ask{top:calc(1012 * var(--u));font-size:calc(35 * var(--u))}
+[data-v="2"] .err .ask{visibility:hidden}[data-v="2"] #msg{margin-top:calc(16 * var(--u))}
+[data-v="2"] .rule{position:absolute;display:block;left:calc(414 * var(--u));top:calc(1074 * var(--u));width:calc(600 * var(--u));height:calc(60 * var(--u))}
+[data-v="2"] .addr{top:calc(1150 * var(--u))}
+[data-v="2"] .gmap{top:calc(1722 * var(--u))}
+.trap{position:absolute;left:-9999px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body data-v="2">
+<main>
+<section class="page one"><div class="art">
+  <picture class="paper" aria-hidden="true"><source media="(min-aspect-ratio:3/5)" srcset="img/paper-wide.webp"><img src="img/paper.webp" alt=""></picture>
+  <img src="img/page1.webp" width="1429" height="2000" alt="Holud Ceremony honoring Abid &amp; Sumbal. March 21, 2027, 1 PM to 7 PM. Shirazi Cafe, Fresh Meadows.">
+  <a class="down" href="#rsvp">RSVP</a>
+</div></section>
+<section class="page two" id="rsvp"><div class="art">
+  <picture class="paper" aria-hidden="true"><source media="(min-aspect-ratio:3/5)" srcset="img/paper-wide.webp"><img src="img/paper.webp" alt=""></picture>
+  <img src="img/page2.webp" width="1429" height="2000" alt="Map: Shirazi Cafe is on Horace Harding Expressway between Utopia Parkway and 188th Street, north of 64th Avenue.">
+  <h2 class="rsvp"><img src="img/rsvp.webp" alt="RSVP"></h2>
+  <div class="form">
+    <form id="form">
+      <p class="trap" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
+      <label><b>Full Name</b><input type="text" id="who" autocomplete="name" maxlength="120" required></label>
+      <label><b>Who is in your party?</b><small>Names or relation and total number of people</small><textarea id="guests" maxlength="800" required></textarea></label>
+      <button id="send">Send RSVP</button>
+      <p id="msg" role="status"></p>
+    </form>
+    <div id="thanks" tabindex="-1" hidden><h2>Thank you</h2><p id="thanksText"></p><button id="again" type="button">Send another RSVP</button></div>
+  </div>
+  <p class="ask" id="ask">For inquiries please <button type="button" data-k="sms">text</button>/<button type="button" data-k="tel">call</button> Shaheen or Abid</p>
+  <svg class="rule" viewBox="-300 -30 600 60" aria-hidden="true"><path d="M-42 -1.700L-296 0L-42 1.700ZM42 -1.700L296 0L42 1.700Z" fill="#7d995f"/><g fill="none" stroke="#c57f9d" stroke-width="1.300" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(30)"><path d="M0 -5C-7 -10 -7.500 -19 0 -27C7.500 -19 7 -10 0 -5Z" fill="#e3a9c0"/><path d="M0 -8V-19" stroke="#b9708f" stroke-width="1.100"/></g><g transform="rotate(90)"><path d="M0 -5C-7 -10 -7.500 -19 0 -27C7.500 -19 7 -10 0 -5Z" fill="#e3a9c0"/><path d="M0 -8V-19" stroke="#b9708f" stroke-width="1.100"/></g><g transform="rotate(150)"><path d="M0 -5C-7 -10 -7.500 -19 0 -27C7.500 -19 7 -10 0 -5Z" fill="#e3a9c0"/><path d="M0 -8V-19" stroke="#b9708f" stroke-width="1.100"/></g><g transform="rotate(210)"><path d="M0 -5C-7 -10 -7.500 -19 0 -27C7.500 -19 7 -10 0 -5Z" fill="#e3a9c0"/><path d="M0 -8V-19" stroke="#b9708f" stroke-width="1.100"/></g><g transform="rotate(270)"><path d="M0 -5C-7 -10 -7.500 -19 0 -27C7.500 -19 7 -10 0 -5Z" fill="#e3a9c0"/><path d="M0 -8V-19" stroke="#b9708f" stroke-width="1.100"/></g><g transform="rotate(330)"><path d="M0 -5C-7 -10 -7.500 -19 0 -27C7.500 -19 7 -10 0 -5Z" fill="#e3a9c0"/><path d="M0 -8V-19" stroke="#b9708f" stroke-width="1.100"/></g></g><circle r="5.500" fill="#e9a94a" stroke="#c9822f" stroke-width="1"/></svg>
+  <p class="addr">183-10 Horace Harding Expy, Fresh Meadows</p>
+  <a class="gmap" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Shirazi%20Cafe%2C%20183-10%20Horace%20Harding%20Expy%2C%20Fresh%20Meadows%2C%20NY"><svg viewBox="0 0 11 14" aria-hidden="true"><path d="M5.500 13C2.500 9.500 1 7.300 1 5.200A4.500 4.500 0 0 1 10 5.200C10 7.300 8.500 9.500 5.500 13Z"/><circle cx="5.500" cy="5.200" r="1.500"/></svg>Open in Google Maps</a>
+</div></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+/* FORM gets the Holud spreadsheet's Google Form address when the site goes live */
+const FORM='';
+const form=$('form'),say=t=>{$('msg').textContent=t||'';$('rsvp').classList.toggle('err',!!t)};
+form.oninput=()=>say();
+form.onsubmit=async e=>{
+  e.preventDefault();
+  const name=$('who').value.trim(),party=$('guests').value.replace(/\s*\n\s*/g,', ').trim();
+  if(!name){say('Please enter your name.');$('who').focus();return}
+  if(!party){say('Please tell us who is in your party.');$('guests').focus();return}
+  if(form.elements.website.value)return;
+  $('send').disabled=true;say('Sending…');
+  try{
+    if(FORM)await fetch(FORM,{method:'POST',mode:'no-cors',body:new URLSearchParams({name,party})});
+    $('thanksText').textContent=FORM?'Your RSVP has been sent.':'Preview only: this reply was not sent.';
+    form.reset();say();form.hidden=true;$('thanks').hidden=false;$('thanks').focus({preventScroll:true});
+  }catch{say('Not sent. Please check your connection and try again.')}
+  $('send').disabled=false;
+};
+/* tapping "text" or "call" asks which of the two hosts, then opens the phone */
+const ask=$('ask'),line=ask.innerHTML;
+ask.onclick=e=>{const k=e.target.dataset.k;if(k)ask.innerHTML=`${k=='sms'?'Text':'Call'} <a href="${k}:+19292788496">Shaheen</a> or <a href="${k}:+16463014812">Abid</a>`};
+document.addEventListener('pointerdown',e=>{if(!ask.contains(e.target)&&ask.innerHTML!==line)ask.innerHTML=line});
+$('again').onclick=()=>{$('thanks').hidden=true;form.hidden=false;$('who').focus({preventScroll:true})};
+}
+</script>
+</body>
+</html>
