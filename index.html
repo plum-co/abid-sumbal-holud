@@ -114,8 +114,8 @@ button{font-family:inherit;cursor:pointer}
 <script>
 {
 const $=i=>document.getElementById(i);
-/* FORM gets the Holud spreadsheet's Google Form address when the site goes live */
-const FORM='';
+/* replies go to the Holud RSVP Google Form, which fills the spreadsheet */
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSc9EQP5a2vREamHGC8ltIbIst7N2hRLlo0p3ps5AWK-yEmNUA/formResponse';
 const form=$('form'),say=t=>{$('msg').textContent=t||'';$('rsvp').classList.toggle('err',!!t)};
 form.oninput=()=>say();
 form.onsubmit=async e=>{
@@ -126,8 +126,8 @@ form.onsubmit=async e=>{
   if(form.elements.website.value)return;
   $('send').disabled=true;say('Sending…');
   try{
-    if(FORM)await fetch(FORM,{method:'POST',mode:'no-cors',body:new URLSearchParams({name,party})});
-    $('thanksText').textContent=FORM?'Your RSVP has been sent.':'Preview only: this reply was not sent.';
+    await fetch(FORM,{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.505853867':name,'entry.43183937':party})});
+    $('thanksText').textContent='Your RSVP has been sent.';
     form.reset();say();form.hidden=true;$('thanks').hidden=false;$('thanks').focus({preventScroll:true});
   }catch{say('Not sent. Please check your connection and try again.')}
   $('send').disabled=false;
