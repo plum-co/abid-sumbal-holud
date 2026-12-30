@@ -80,6 +80,21 @@ button{font-family:inherit;cursor:pointer}
 [data-v="2"] .rule{position:absolute;display:block;left:calc(414 * var(--u));top:calc(1074 * var(--u));width:calc(600 * var(--u));height:calc(60 * var(--u))}
 [data-v="2"] .addr{top:calc(1150 * var(--u))}
 [data-v="2"] .gmap{top:calc(1722 * var(--u))}
+/* name, guest yes/no, guest's name: spaced to fill the same area whether or not the third box is open */
+[data-v="2"] .form{top:calc(434 * var(--u));height:calc(580 * var(--u))}
+form{height:100%;display:flex;flex-direction:column;justify-content:space-evenly}
+form.open{justify-content:space-between}
+form>label,fieldset{margin:0;padding:0;border:0}
+b,legend{font-size:calc(46 * var(--u));line-height:1.1}legend{width:100%;padding:0;color:var(--rose)}
+form input[type=text]{height:calc(84 * var(--u));margin-top:calc(9 * var(--u))}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:calc(20 * var(--u));margin-top:calc(9 * var(--u))}
+.pick span{position:relative}.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pick label{position:relative;display:grid;place-items:center;height:calc(80 * var(--u));margin:0;border:1px solid #c3cdac;border-radius:6px;background:#e8ecd9;font-size:calc(43 * var(--u));cursor:pointer}
+.pick input:checked+label{background:#f8e2ec;border-color:var(--rose);color:#8b2f63;box-shadow:inset 0 0 0 1px var(--rose)}
+.pick input:focus-visible+label{outline:2px solid var(--rose);outline-offset:2px}
+form #send{margin:0 auto;height:calc(84 * var(--u))}
+[data-v="2"] #msg{position:absolute;left:0;right:0;top:calc(596 * var(--u));margin:0}
+[data-v="2"] .ask{top:calc(1028 * var(--u))}[data-v="2"] .rule{top:calc(1088 * var(--u))}[data-v="2"] .addr{top:calc(1162 * var(--u))}
 .trap{position:absolute;left:-9999px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -99,7 +114,10 @@ button{font-family:inherit;cursor:pointer}
     <form id="form">
       <p class="trap" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
       <label><b>Full Name</b><input type="text" id="who" autocomplete="name" maxlength="120" required></label>
-      <label><b>Who is in your party?</b><small>Names or relation and total number of people</small><textarea id="guests" maxlength="800" required></textarea></label>
+      <fieldset><legend>Will you be bringing a guest?</legend><div class="pick">
+        <span><input type="radio" id="plus" name="guest" value="Yes" required><label for="plus">Yes</label></span>
+        <span><input type="radio" id="solo" name="guest" value="No"><label for="solo">No</label></span></div></fieldset>
+      <label id="guestRow" hidden><b>Your guest’s full name</b><input type="text" id="guest" autocomplete="off" maxlength="120"></label>
       <button id="send">Send RSVP</button>
       <p id="msg" role="status"></p>
     </form>
@@ -118,17 +136,20 @@ const $=i=>document.getElementById(i);
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLSc9EQP5a2vREamHGC8ltIbIst7N2hRLlo0p3ps5AWK-yEmNUA/formResponse';
 const form=$('form'),say=t=>{$('msg').textContent=t||'';$('rsvp').classList.toggle('err',!!t)};
 form.oninput=()=>say();
+const guestRow=()=>{const g=$('plus').checked;$('guestRow').hidden=!g;$('guest').required=g;form.classList.toggle('open',g)};
+$('plus').onchange=$('solo').onchange=guestRow;
 form.onsubmit=async e=>{
   e.preventDefault();
-  const name=$('who').value.trim(),party=$('guests').value.replace(/\s*\n\s*/g,', ').trim();
+  const name=$('who').value.trim(),plus=$('plus').checked,guest=$('guest').value.trim();
   if(!name){say('Please enter your name.');$('who').focus();return}
-  if(!party){say('Please tell us who is in your party.');$('guests').focus();return}
+  if(plus&&!guest){say('Please enter your guest’s name.');$('guest').focus();return}
+  const party=plus?'Guest: '+guest:'No guest';
   if(form.elements.website.value)return;
   $('send').disabled=true;say('Sending…');
   try{
     await fetch(FORM,{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.505853867':name,'entry.43183937':party})});
     $('thanksText').textContent='Your RSVP has been sent.';
-    form.reset();say();form.hidden=true;$('thanks').hidden=false;$('thanks').focus({preventScroll:true});
+    form.reset();guestRow();say();form.hidden=true;$('thanks').hidden=false;$('thanks').focus({preventScroll:true});
   }catch{say('Not sent. Please check your connection and try again.')}
   $('send').disabled=false;
 };
